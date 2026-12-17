@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e드림iT컴퓨터교육</title>
+<meta name="claude:search" content="해운대 좌동 컴퓨터학원 e드림iT컴퓨터교육의 홈페이지 메인 화면 시안. 컴활·ITQ·OA 실무·코딩 과정, 교육시간, 학원 사진, 교육소식, 출강문의, 상담 신청 폼, 학원소개를 한 페이지에 담았다. 흰 바탕에 파랑·빨강·노랑·초록 네 가지 색을 포인트로 쓴 깔끔한 학원 웹사이트.">
+<meta name="description" content="해운대 좌동 컴퓨터학원 e드림iT컴퓨터교육. 컴활 1·2급, ITQ, OA 실무, 코딩·수행평가. 학생부터 성인까지 4~6명 소수정예.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#111418);--ink:light-dark(#1f2329,#eef0f3);--sub:light-dark(#5f6670,#a9b0ba);--line:light-dark(#e6e8ec,#2a2f36);--soft:light-dark(#f4f6f9,#1a1e24);
+--b:#4285f4;--r:#ea4335;--y:#fbbc05;--g:#34a853;--bd:light-dark(#1a5fd0,#8ab4f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;display:block}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900}
+section{padding:72px 0}
+.lead{color:var(--sub);margin:10px 0 32px;font-size:17px}
+.dots{display:flex;gap:6px;margin-bottom:14px}.dots i{width:10px;height:10px;border-radius:50%}
+.dots i:nth-child(1){background:var(--b)}.dots i:nth-child(2){background:var(--r)}.dots i:nth-child(3){background:var(--y)}.dots i:nth-child(4){background:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--b);color:#fff}.btn.o{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;height:68px}
+.logo img{height:40px;width:auto}
+:root[data-theme=dark] .logo img{background:#fff;border-radius:8px;padding:3px 6px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{background:#fff;border-radius:8px;padding:3px 6px}}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover{background:var(--soft)}
+header .tel{font-weight:700;color:var(--bd);text-decoration:none;white-space:nowrap}
+#menu{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;font-size:24px;color:var(--ink);cursor:pointer}
+@media(max-width:960px){nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}nav.on{display:flex}nav a{padding:12px}#menu{display:block}header .tel{display:none}}
+
+/* hero */
+.hero{padding:32px 0 8px}
+#courses .ch{font-size:clamp(28px,4.4vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:28px 0 0}
+#courses .ch b{color:var(--b)}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:900;letter-spacing:-.02em;line-height:1.12}
+.hero h1 b{color:var(--b)}
+#courses .w>p:not(.lead){font-size:18px;color:var(--sub);margin:16px 0 20px;max-width:40em}
+.hero p{font-size:18px;color:var(--sub);margin:20px 0 28px;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.facts div{border-radius:14px;padding:14px 16px;background:var(--soft)}
+.facts b{display:block;font-size:22px;font-weight:900;white-space:nowrap}
+@media(max-width:520px){.facts{gap:8px}.facts div{padding:12px 10px}.facts b{font-size:18px}.facts span{font-size:13px}.galnav{margin:0 0 12px}}
+.facts span{font-size:14px;color:var(--sub)}
+.facts div:nth-child(1) b{color:var(--b)}.facts div:nth-child(2) b{color:var(--g)}.facts div:nth-child(3) b{color:var(--r)}
+.photo{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:linear-gradient(90deg,var(--b) 0 25%,var(--r) 25% 50%,var(--y) 50% 75%,var(--g) 75%)}
+.award{position:absolute;left:16px;top:16px;background:#fff;color:#1f2329;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.award small{display:block;font-weight:500;color:#5f6670;font-size:13px}
+
+
+/* courses */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.card{border-top:6px solid var(--c)}
+.card>div{padding:22px 20px 24px}
+.card h3{font-size:21px;font-weight:900}
+.card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.card li{position:relative;padding-left:16px;font-size:15px}
+.card li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+
+/* intro */
+.intro .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.intro .txt p{margin:0 0 14px;color:var(--sub);font-size:17px}
+.intro .txt p strong{color:var(--ink)}
+.spec{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.spec li{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:16px 18px;font-weight:700}
+.spec li i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+@media(max-width:820px){.intro .w{grid-template-columns:1fr}}
+
+.yr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;background:var(--bg);border-radius:16px;padding:18px 20px;margin-bottom:12px;border-left:5px solid var(--c)}
+.yr h3{font-size:24px;font-weight:900;color:var(--c)}
+.yr ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.yr li{position:relative;padding-left:14px}
+.yr li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+@media(max-width:520px){.yr{grid-template-columns:1fr;gap:8px}}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+
+/* schedule */
+.sched{background:var(--soft)}
+.sched .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.times{display:grid;gap:12px}
+.times div{display:flex;gap:16px;align-items:center;background:var(--bg);border-radius:16px;padding:18px 20px}
+.times b{flex:none;color:#fff;border-radius:10px;padding:6px 12px;font-size:15px}
+.times strong{font-size:19px}
+.note{margin-top:20px;display:grid;gap:8px;color:var(--sub)}
+.note li{margin-left:1.1em}
+@media(max-width:820px){.sched .w{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal img{flex:none;width:min(300px,78vw);aspect-ratio:3/4;object-fit:cover;border-radius:18px;scroll-snap-align:start}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin:-56px 0 20px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.news a{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:16px;text-decoration:none}
+.news a:hover{border-color:var(--b)}
+.news em{font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;color:#fff;flex:none}
+.news span{flex:1;font-weight:500}
+.news time{color:var(--sub);font-size:14px;flex:none}
+.more{margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;color:var(--sub);font-size:14px}
+@media(max-width:820px){.news{grid-template-columns:1fr}.news time{display:none}}
+
+/* outreach */
+.out{background:var(--b);color:#fff}
+.out .w{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.out h2{color:#fff}.out .lead{color:#e3ecff;margin-bottom:20px}
+.out ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:1000px){.out ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.out ul{grid-template-columns:1fr}}
+.out li{background:rgba(255,255,255,.12);border-radius:14px;padding:14px 18px}
+.out li b{display:block}
+.out .btn{background:#fff;color:#1a5fd0}
+@media(max-width:820px){.out .w{grid-template-columns:1fr}}
+
+/* form */
+.form .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--soft);padding:28px;border-radius:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.f{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.chk{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-weight:400}
+.chk input{min-height:auto;width:20px;height:20px}
+form .btn{grid-column:1/-1}
+#ok{grid-column:1/-1;margin:0;color:var(--g);font-weight:700}
+.contact{display:grid;gap:14px;margin-top:24px}
+.contact div{padding:16px 18px;border-left:5px solid var(--c);background:var(--soft);border-radius:0 12px 12px 0}
+.contact b{display:block;font-size:20px}
+@media(max-width:820px){.form .w{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:20px}}
+
+/* map */
+.map{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.mapbox{min-height:320px;border-radius:24px;background:linear-gradient(135deg,#e8f0fe,#e6f4ea);display:grid;place-items:center;text-align:center;color:#1f2329;padding:24px}
+.mapbox b{font-size:22px;display:block;margin-bottom:6px}
+dl{margin:0;display:grid;gap:18px}
+dt{font-size:14px;color:var(--sub)}dd{margin:2px 0 0;font-size:18px;font-weight:700}
+@media(max-width:820px){.map{grid-template-columns:1fr}}
+
+footer{background:#1f2329;color:#c8ccd2;padding:40px 0 100px;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer b{color:#fff;font-size:16px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--line);z-index:30}
+.bar a{flex:1}
+@media(max-width:720px){.bar{display:flex}}
+.mock{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="w">
+  <a class="logo" href="#top" aria-label="e드림iT컴퓨터 처음으로"><img src="img/logo.png" alt="e드림iT컴퓨터" width="132" height="40"></a>
+  <nav id="nav">
+   <a href="#top">학원소개</a><a href="#courses">교육과정</a><a href="#news">교육소식</a><a href="#outreach">출강문의</a><a href="#consult">상담신청</a>
+  </nav>
+  <a class="tel" href="tel:0517433544">051-743-3544</a>
+  <button id="menu" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" id="about">
+ <div class="w">
+  <div class="photo"><img src="img/m_image.png" alt="AI 시대, 미래를 준비하는 컴퓨터 교육"></div>
+ </div>
+</section>
+
+<section class="intro" id="intro">
+ <div class="w">
+  <div class="txt">
+   <h2></h2>
+   <p class="lead"><strong>e드림iT컴퓨터의 교육은,</p></strong>
+   <p>단순히 컴퓨터 기능을 가르치는 교육이 아니라, <strong>1:1 개별맞춤교육</strong>으로 학습자와 질문하고 피드백하며 누구나 컴퓨터를 쉽게 배우며 제대로 활용할 수 있도록 컴퓨터 실무 교육을 제공하고 있습니다.</p>
+   <p>또한, 학습자 맞춤 교육으로 컴퓨터 활용 능력뿐만 아니라 학습자 스스로 생각하는 힘과 스스로 해결할 수 있도록 주도적인 학습이 되도록 합니다.</p>
+   <p>다양한 컴퓨터 프로그램 교육을 통해 기본기와 다양한 활용 경험을 바탕으로 스스로 생각하고 응용하며 <strong>AI시대에 능동적으로 대처하는 창의적 인재</strong>를 키우기 위한 교육을 하고 있습니다.</p>
+  </div>
+  <div>
+   <h3 style="margin-bottom:14px;font-size:22px">e드림iT컴퓨터교육의 특별함</h3>
+   <ul class="spec">
+    <li style="--c:var(--b)"><i></i>1:1 개별맞춤교육</li>
+    <li style="--c:var(--r)"><i></i>25년 이상 컴퓨터교육 전문강사</li>
+    <li style="--c:var(--y)"><i></i>학습자 맞춤 쉽고 친절한 교육</li>
+    <li style="--c:var(--g)"><i></i>기초부터 활용까지! 맞춤형 교육커리큘럼</li>
+    <li style="--c:var(--b)"><i></i>쉽고 빠른 자격증 취득</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="courses">
+ <div class="w">
+  <h2>교육과정</h2>
+  <p class="lead">기초 활용부터 자격증, 직장인 실무까지 수준에 맞춘 1:1 맞춤 커리큘럼입니다.</p>
+  <h2 class="ch">학생부터 성인까지,<br><b>기초부터 자격증</b>까지</h2>
+  <p>해운대 좌동 e드림iT컴퓨터교육은 한 타임 4~6명 소수정예로 컴활·ITQ·OA 실무·코딩을 수준에 맞춰 가르칩니다. 원하는 시간을 골라 배우세요.</p>
+  <div class="acts"><a class="btn p" href="#consult">무료 상담 신청</a></div>
+  <div class="facts">
+    <div><b>4~6명</b><span>타임별 소수정예</span></div>
+    <div><b>주 2·4회</b><span>횟수 선택</span></div>
+    <div><b>토요반</b><span>오전 10시~12시</span></div>
+  </div>
+  <div class="cards" id="cards" style="margin-top:36px"></div>
+ </div>
+</section>
+
+<section class="sched" id="time">
+ <div class="w">
+  <div>
+   <h2>교육시간</h2>
+   <p class="lead">희망하는 시간선택.선착순 마감</p>
+   <img src="img/schedule.jpg" alt="교육시간 안내 이미지" style="border-radius:20px;max-width:360px">
+  </div>
+  <div>
+   <div class="times">
+    <div><b style="background:var(--g)">평일</b><strong>오후 2시 ~ 오후 8시</strong></div>
+    <div><b style="background:var(--r)">토요반</b><strong>오전 10시 ~ 12시</strong></div>
+   </div>
+   <ul class="note">
+    <li>주 4회 / 주 2회 중 선택</li>
+    <li>타임별 4~6명 이내</li>
+    <li>희망시간 선택, 수시개강</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="tour">
+ <div class="w">
+  <h2>학원 둘러보기</h2>
+  <p class="lead">밝고 쾌적한 강의실에서 수업합니다.</p>
+  <div class="galnav"><button id="gp" aria-label="이전 사진">‹</button><button id="gn" aria-label="다음 사진">›</button></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="학원 사진">
+   <img src="img/room1.jpg" alt="입구와 강의실 유리벽"><img src="img/room2.jpg" alt="복도"><img src="img/room3.jpg" alt="상담 공간"><img src="img/room4.jpg" alt="강의실">
+  </div>
+ </div>
+</section>
+
+<section id="news" style="padding-top:24px">
+ <div class="w">
+  <h2>교육소식</h2>
+  <p class="lead">합격 소식, 출강 후기, 시험 일정을 알려드려요.</p>
+  <div class="news" id="newslist"></div>
+  <div class="more"><span class="mock">시안용으로 블로그 최근 글 제목을 넣었어요. 3단계에서 구글 시트로 직접 올리는 방식으로 바뀝니다.</span><a class="btn o" href="https://blog.naver.com/edreamit">블로그 전체 보기</a></div>
+ </div>
+</section>
+
+<section class="out" id="outreach">
+ <div class="w">
+  <div>
+   <h2>출강기관</h2>
+   <p class="lead">엑셀 실무, AI를 더한 업무 자동화, 컴활 자격증 대비까지 원하는 곳으로 찾아갑니다.</p>
+   <a class="btn" href="#consult" data-type="출강문의">출강 문의하기</a>
+  </div>
+  <ul id="outlist"></ul>
+ </div>
+</section>
+
+<section class="form" id="consult">
+ <div class="w">
+  <div>
+   <h2>상담 신청</h2>
+   <p class="lead">남겨 주시면 영업시간 안에 전화드립니다.</p>
+   <div class="contact">
+    <div style="--c:var(--b)">전화 상담<b>051-743-3544</b></div>
+    <div style="--c:var(--g)">블로그<b><a href="https://blog.naver.com/edreamit">blog.naver.com/edreamit</a></b></div>
+   </div>
+  </div>
+  <form id="f">
+   <label>이름<input id="nm" required autocomplete="name"></label>
+   <label>연락처<input id="ph" type="tel" required placeholder="010-0000-0000" autocomplete="tel"></label>
+   <label>문의 종류<select id="kind"><option>수강 상담</option><option>출강문의</option></select></label>
+   <label>수강 대상<select><option>초등학생</option><option>중·고등학생</option><option>대학생</option><option>성인·직장인</option></select></label>
+   <label>관심 과정<select id="crs"></select></label>
+   <label>희망 시간<select><option>평일 오후반</option><option>토요반</option><option>상담 후 결정</option></select></label>
+   <label class="f">문의 내용<textarea placeholder="궁금한 점을 적어 주세요"></textarea></label>
+   <label class="chk"><input type="checkbox" required> 상담을 위한 개인정보 수집·이용에 동의합니다.</label>
+   <button class="btn p">상담 신청하기</button>
+   <p id="ok" role="status"></p>
+  </form>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="w">
+  <div><b>e드림iT컴퓨터교육</b><br>이드림아이티컴퓨터교습소</div>
+  <div>부산시 해운대구 양운로 98 대하프라자 5층<br>전화 051-743-3544</div>
+  <div>© 2026 e드림iT컴퓨터교육</div>
+ </div>
+</footer>
+
+<div class="bar"><a class="btn o" href="tel:0517433544">전화하기</a><a class="btn p" href="#consult">상담 신청</a></div>
+
+<script>
+{
+const courses=[
+ {t:'기초활용과정',c:'var(--b)',items:['컴퓨터기초·활용','AI기초활용']},
+ {t:'자격증과정',c:'var(--r)',items:['ITQ 한글, 파워포인트, 엑셀','컴퓨터활용능력 2급, 1급','워드프로세서 1급','사무자동화산업기사','MOS / GTQ']},
+ {t:'실무과정',c:'var(--y)',items:['취업대비 OA기초','엑셀 실무','AI+엑셀데이터분석']},
+ {t:'출강과정',c:'var(--g)',items:['시니어 디지털교육','장애인 디지털교육','기업체·대학출강']}
+];
+document.getElementById('cards').innerHTML=courses.map(x=>`<article class="card" style="--c:${x.c}"><div><h3>${x.t}</h3><ul>${x.items.map(s=>`<li>${s}</li>`).join('')}</ul></div></article>`).join('');
+document.getElementById('crs').innerHTML=courses.map(x=>`<option>${x.t}</option>`).join('')+'<option>잘 모르겠어요</option>';
+
+const outs=[['부산대학교','재학생 컴활1급 특강'],['부산청년성장카페','OA사무올킬 & 엑셀실무교육'],['고려제강㈜','리더쉽양성교육 OA·AI실무교육'],['부산경영자총협회','부산관광마이스기업 AI실무교육'],['부산디지털훈련센터','장애인 직무 OA활용과정'],['송국클럽하우스','장애인 ITQ자격증 과정'],['해운대주간보호센터','발달장애인 기초OA교육'],['동명대학교','재학생OA 실무활용 방학특강'],['동서대학교','학장중학교외 생성형 AI 특강'],['동의대학교','재학생 엑셀활용 특강'],['울산상업고등학교','ChatGPT & 생성형 AI 특강'],['해운대청년채움공간','미취업자 OA실무 특강'],['해운대구청','좌동행복복지센터 지역주민 디지털교육']];
+document.getElementById('outlist').innerHTML=outs.map(o=>`<li><b>${o[0]}</b>${o[1]}</li>`).join('');
+
+
+const tc={'합격':'var(--g)','출강':'var(--b)','수상':'var(--r)','시험':'#c58a00','특강':'var(--r)'};
+const news=[
+ ['출강','대학생 컴활 1급 실기 대비과정 10일의 기록','2026.11.25'],
+ ['출강','부산청년잡성장카페 AI를 더한 엑셀 실무','2026.11.19'],
+ ['수상','ITOP 대회 보건복지부 장관상 수상','2026.11.15'],
+ ['합격','2026년 10월 ITQ 자격증 합격 축하','2026.11.05'],
+ ['특강','2027년 컴활 개정 대비 방학 특강','2026.07.23'],
+ ['시험','ITQ 정보기술자격 정기 시험 안내','2026.08.04']
+];
+document.getElementById('newslist').innerHTML=news.map(n=>`<a href="https://blog.naver.com/edreamit"><em style="background:${tc[n[0]]}">${n[0]}</em><span>${n[1]}</span><time>${n[2]}</time></a>`).join('');
+
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+menu.addEventListener('click',()=>{const on=nav.classList.toggle('on');menu.setAttribute('aria-expanded',on)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('on');menu.setAttribute('aria-expanded',false)}});
+
+document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('kind').value=a.dataset.type}));
+
+const gal=document.getElementById('gal');
+const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+16),behavior:'smooth'});
+document.getElementById('gp').addEventListener('click',()=>step(-1));
+document.getElementById('gn').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='시안 화면이라 실제로 접수되지는 않아요. 3단계에서 구글 폼과 연결합니다.'});
+}
+</script>
+</body>
+</html>
