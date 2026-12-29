@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>상담관리 - e드림iT컴퓨터</title>
+<link rel="manifest" href="admin.webmanifest">
+<meta name="theme-color" content="#004ea2">
+<link rel="apple-touch-icon" href="icons/admin-180.png">
+<meta name="apple-mobile-web-app-title" content="상담관리">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#111418);--card:light-dark(#fff,#1a1e24);--ink:light-dark(#1f2329,#eef0f3);--sub:light-dark(#5f6670,#a9b0ba);--line:light-dark(#dfe2e7,#2f353d);--b:#1a5fd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans KR",sans-serif;word-break:keep-all}
+[hidden]{display:none!important}
+.w{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0;flex:1}
+h2{font-size:18px;margin:0}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+button{cursor:pointer;font-weight:700}
+button.p{background:var(--b);border-color:var(--b);color:#fff}
+button:disabled{opacity:.5}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#login{max-width:360px;margin:60px auto;display:grid;gap:12px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}.chk input{min-height:auto;width:20px;height:20px}
+.err{color:#d93025;margin:0;font-weight:700}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 8px}
+.tabs button{white-space:nowrap;flex:none}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#q{width:100%;margin-bottom:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;display:grid;gap:10px}
+.item header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff;background:#6b7280}
+.badge.s0{background:#d93025}.badge.s1{background:#1a73e8}.badge.s2{background:#b06000}.badge.s3{background:#188038}
+time,.meta{color:var(--sub);font-size:14px}
+time{margin-left:auto}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:10px;padding:10px 12px;margin:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);font-weight:700;color:var(--b);text-decoration:none}
+.edit{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px}
+.edit textarea{min-height:44px;resize:vertical}
+.del{justify-self:end;border:0;background:none;color:var(--sub);font-size:13px;font-weight:400}
+@media(max-width:560px){h1{flex-basis:100%}.edit{grid-template-columns:1fr}time{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="w">
+ <form id="login">
+  <h1>상담관리</h1>
+  <input id="pw" type="password" placeholder="관리자 비밀번호" autocomplete="current-password" required aria-label="관리자 비밀번호">
+  <label class="chk"><input type="checkbox" id="keep"> 이 기기에서 로그인 유지 (개인 기기만)</label>
+  <button class="p">로그인</button>
+  <p class="err" id="loginErr" role="alert"></p>
+ </form>
+
+ <main id="app" hidden>
+  <div class="top">
+   <h1>상담관리</h1>
+   <button id="reload">새로고침</button>
+   <button id="csv">엑셀 저장</button>
+   <button id="logout">로그아웃</button>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="tabs" id="tabs"></div>
+  <input id="q" type="search" placeholder="이름·연락처·내용 검색" aria-label="검색">
+  <div id="list"></div>
+ </main>
+</div>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+let password=sessionStorage.getItem('pw')||localStorage.getItem('pw')||'';
+let items=[],statuses=['신규','연락완료','상담중','등록','보류'],filter='전체';
+const dirty=new Set(); // 저장 안 한 수정이 있는 상담
+
+async function api(body){
+ if(!window.API_URL)throw new Error('config.js에 서버 주소가 아직 없습니다. 설치안내를 확인해 주세요.');
+ let data;
+ try{
+  const res=await fetch(window.API_URL,{method:'POST',body:JSON.stringify({...body,password})});
+  data=await res.json();
+ }catch{throw new Error('서버에 연결할 수 없습니다. 인터넷과 서버 주소를 확인해 주세요.')}
+ if(!data.ok){const e=new Error(data.error);e.auth=data.auth===false;throw e}
+ return data;
+}
+
+function logout(message=''){
+ password='';items=[];dirty.clear();
+ sessionStorage.removeItem('pw');localStorage.removeItem('pw');
+ $('list').replaceChildren();$('app').hidden=true;$('login').hidden=false;
+ $('pw').value='';$('loginErr').textContent=message;
+}
+
+function fail(e){e.auth?logout(e.message):$('err').textContent=e.message}
+
+async function load(){
+ const data=await api({action:'list'});
+ items=data.items;statuses=data.statuses;
+ $('login').hidden=true;$('app').hidden=false;$('err').textContent='';
+ dirty.clear();render();
+}
+
+const fmt=s=>new Date(s).toLocaleString('ko-KR',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'});
+const tel=p=>p.replace(/^(02|0\d{2})(\d{3,4})(\d{4})$/,'$1-$2-$3');
+
+function visible(){
+ const q=$('q').value.trim().toLowerCase();
+ return items.filter(i=>(filter==='전체'||i.status===filter)&&(!q||[i.name,i.phone,tel(i.phone),i.message,i.memo,i.course].join(' ').toLowerCase().includes(q)));
+}
+
+function render(){
+ $('tabs').replaceChildren(...['전체',...statuses].map(s=>{
+  const n=s==='전체'?items.length:items.filter(i=>i.status===s).length;
+  const b=el('button',{type:'button',textContent:`${s} ${n}`,onclick:()=>{filter=s;dirty.clear();render()}});
+  b.setAttribute('aria-pressed',s===filter);return b;
+ }));
+ const rows=visible();
+ $('list').replaceChildren(...(rows.length?rows.map(card):[el('p',{className:'meta',textContent:'해당하는 상담이 없습니다.'})]));
+ const fresh=items.filter(i=>i.status===statuses[0]).length;
+ document.title=(fresh?`(${fresh}) `:'')+'상담관리 - e드림iT컴퓨터';
+ if(navigator.setAppBadge)(fresh?navigator.setAppBadge(fresh):navigator.clearAppBadge()).catch(()=>{});
+}
+
+function card(i){
+ const select=el('select',{ariaLabel:'상태'},...statuses.map(s=>el('option',{textContent:s,selected:s===i.status})));
+ const memo=el('textarea',{rows:1,value:i.memo,placeholder:'상담 메모',ariaLabel:'상담 메모',maxLength:2000});
+ const save=el('button',{type:'button',className:'p',textContent:'저장'});
+ select.onchange=memo.oninput=()=>{dirty.add(i.id);save.textContent='저장'};
+ save.onclick=async()=>{
+  save.disabled=true;
+  try{
+   await api({action:'update',id:i.id,status:select.value,memo:memo.value});
+   i.status=select.value;i.memo=memo.value;dirty.delete(i.id);$('err').textContent='';
+   if(dirty.size)save.textContent='저장됨';else render();
+  }catch(e){fail(e);alert(e.message)}
+  save.disabled=false;
+ };
+ const del=el('button',{type:'button',className:'del',textContent:'삭제',onclick:async()=>{
+  if(!confirm(`${i.name}님의 상담 기록을 삭제할까요? 되돌릴 수 없습니다.`))return;
+  try{await api({action:'delete',id:i.id});items=items.filter(x=>x!==i);dirty.delete(i.id);render()}catch(e){fail(e);alert(e.message)}
+ }});
+ return el('article',{className:'item'},
+  el('header',{},
+   el('span',{className:'badge s'+statuses.indexOf(i.status),textContent:i.status}),
+   el('h2',{textContent:i.name}),el('span',{className:'meta',textContent:i.kind}),
+   el('time',{textContent:fmt(i.createdAt)})),
+  el('div',{className:'meta',textContent:[i.target,i.course,i.time].filter(Boolean).join(' · ')}),
+  ...(i.message?[el('p',{className:'msg',textContent:i.message})]:[]),
+  el('div',{className:'acts'},el('a',{href:'tel:'+i.phone,textContent:'📞 '+tel(i.phone)}),el('a',{href:'sms:'+i.phone,textContent:'문자'})),
+  el('div',{className:'edit'},select,memo,save),
+  del);
+}
+
+function downloadCsv(){
+ const cols=[['createdAt','접수일시'],['name','이름'],['phone','연락처'],['kind','문의종류'],['target','수강대상'],['course','관심과정'],['time','희망시간'],['message','문의내용'],['status','상태'],['memo','메모']];
+ const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const lines=[cols.map(c=>c[1]),...visible().map(i=>cols.map(([k])=>k==='createdAt'?new Date(i[k]).toLocaleString('ko-KR'):k==='phone'?tel(i[k]):i[k]))];
+ const blob=new Blob(['\ufeff'+lines.map(l=>l.map(cell).join(',')).join('\r\n')],{type:'text/csv'});
+ const a=el('a',{href:URL.createObjectURL(blob),download:`상담목록_${new Date().toLocaleDateString('sv')}.csv`});
+ a.click();URL.revokeObjectURL(a.href);
+}
+
+$('login').onsubmit=async e=>{
+ e.preventDefault();password=$('pw').value;$('loginErr').textContent='확인 중…';
+ try{
+  await load();
+  ($('keep').checked?localStorage:sessionStorage).setItem('pw',password);
+  $('loginErr').textContent='';
+ }catch(err){$('loginErr').textContent=err.message}
+};
+$('reload').onclick=()=>load().catch(fail);
+$('logout').onclick=()=>logout();
+$('csv').onclick=downloadCsv;
+$('q').oninput=()=>{dirty.clear();render()};
+
+// 1분마다 새 상담 확인 (메모 작성 중에는 건너뜀)
+const autoLoad=()=>{if(password&&!$('app').hidden&&!document.hidden&&!dirty.size&&!['TEXTAREA','SELECT'].includes(document.activeElement.tagName))load().catch(fail)};
+setInterval(autoLoad,60000);
+document.addEventListener('visibilitychange',autoLoad);
+
+if(password)load().catch(e=>{e.auth?logout(e.message):$('loginErr').textContent=e.message});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>

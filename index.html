@@ -6,6 +6,10 @@
 <title>e드림iT컴퓨터교육</title>
 <meta name="claude:search" content="해운대 좌동 컴퓨터학원 e드림iT컴퓨터교육의 홈페이지 메인 화면 시안. 컴활·ITQ·OA 실무·코딩 과정, 교육시간, 학원 사진, 교육소식, 출강문의, 상담 신청 폼, 학원소개를 한 페이지에 담았다. 흰 바탕에 파랑·빨강·노랑·초록 네 가지 색을 포인트로 쓴 깔끔한 학원 웹사이트.">
 <meta name="description" content="해운대 좌동 컴퓨터학원 e드림iT컴퓨터교육. 컴활 1·2급, ITQ, OA 실무, 코딩·수행평가. 학생부터 성인까지 4~6명 소수정예.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#004ea2">
+<link rel="icon" href="icons/app-192.png">
+<link rel="apple-touch-icon" href="icons/app-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -164,6 +168,10 @@ footer b{color:#fff;font-size:16px}
 .bar a{flex:1}
 @media(max-width:720px){.bar{display:flex}}
 .mock{font-size:13px;color:var(--sub)}
+.hp{position:absolute;left:-9999px}
+.privacy{grid-column:1/-1;font-size:13px;color:var(--sub)}.privacy summary{cursor:pointer}
+#ok.err{color:var(--r)}
+#install{background:none;border:1px solid #c8ccd2;color:inherit;min-height:40px;font-size:14px}
 </style>
 </head>
 <body>
@@ -296,14 +304,16 @@ footer b{color:#fff;font-size:16px}
    </div>
   </div>
   <form id="f">
-   <label>이름<input id="nm" required autocomplete="name"></label>
-   <label>연락처<input id="ph" type="tel" required placeholder="010-0000-0000" autocomplete="tel"></label>
-   <label>문의 종류<select id="kind"><option>수강 상담</option><option> 출강 문의</option></select></label>
-   <label>수강 대상<select><option>초등학생</option><option>중·고등학생</option><option>대학생</option><option>성인·직장인</option><option>시니어</option><option>발달장애인</option></select></label>
-   <label>관심 과정<select id="crs"><option>기초활용과정</option><option>자격증과정</option><option>직장인실무과정</option><option>기타문의</option></select></label>
-   <label>희망 시간<select><option>평일 오후반</option><option>토요반</option><option>상담 후 결정</option></select></label>
-   <label class="f">문의 내용<textarea placeholder="궁금한 점을 적어 주세요"></textarea></label>
-   <label class="chk"><input type="checkbox" required> 상담을 위한 개인정보 수집·이용에 동의합니다.</label>
+   <label>이름<input id="nm" name="name" required maxlength="30" autocomplete="name"></label>
+   <label>연락처<input id="ph" name="phone" type="tel" required maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label>
+   <label>문의 종류<select id="kind" name="kind"><option>수강 상담</option><option>출강 문의</option></select></label>
+   <label>수강 대상<select name="target"><option>초등학생</option><option>중·고등학생</option><option>대학생</option><option>성인·직장인</option><option>시니어</option><option>발달장애인</option></select></label>
+   <label>관심 과정<select id="crs" name="course"><option>기초활용과정</option><option>자격증과정</option><option>직장인실무과정</option><option>기타문의</option></select></label>
+   <label>희망 시간<select name="time"><option>평일 오후반</option><option>토요반</option><option>상담 후 결정</option></select></label>
+   <label class="f">문의 내용<textarea name="message" maxlength="1000" placeholder="궁금한 점을 적어 주세요"></textarea></label>
+   <label class="chk"><input type="checkbox" name="agree" required> 상담을 위한 개인정보 수집·이용에 동의합니다.</label>
+   <details class="privacy"><summary>개인정보 수집·이용 안내</summary>수집 항목: 이름, 연락처, 문의 내용과 선택 항목 / 목적: 상담 및 안내 연락 / 보관 기간: 상담 완료 후 1년 이내 삭제 / 처리 위탁: Google(저장 및 알림) / 동의하지 않을 수 있으며, 이 경우 전화(051-743-3544)로 상담해 주세요.</details>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
    <button class="btn p">상담 신청하기</button>
    <p id="ok" role="status"></p>
   </form>
@@ -316,12 +326,14 @@ footer b{color:#fff;font-size:16px}
  <div class="w">
   <div><b>e드림iT컴퓨터교육</b><br>이드림아이티컴퓨터</div>
   <div>부산시 해운대구 양운로 98 대하프라자 5층<br>전화 051-743-3544</div>
-  <div>© 2026 e드림iT컴퓨터교육</div>
+  <div>© 2026 e드림iT컴퓨터교육<br><a href="admin.html" rel="nofollow">관리자</a></div>
+  <button class="btn" id="install" type="button" hidden>📱 앱 설치</button>
  </div>
 </footer>
 
 <div class="bar"><a class="btn o" href="tel:0517433544">전화하기</a><a class="btn p" href="#consult">상담 신청</a></div>
 
+<script src="config.js"></script>
 <script>
 {
 const courses=[
@@ -354,7 +366,27 @@ nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove
 
 document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('kind').value=a.dataset.type}));
 
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='시안 화면이라 실제로 접수되지는 않아요. 3단계에서 구글 폼과 연결합니다.'});
+const form=document.getElementById('f'),ok=document.getElementById('ok');
+const say=(text,error)=>{ok.textContent=text;ok.classList.toggle('err',!!error)};
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!window.API_URL)return say('온라인 접수를 준비 중입니다. 051-743-3544로 전화해 주세요.',true);
+ const data=Object.fromEntries(new FormData(form));
+ data.agree=data.agree==='on';
+ const btn=form.querySelector('button');btn.disabled=true;say('접수 중…');
+ try{
+  const res=await fetch(window.API_URL,{method:'POST',body:JSON.stringify({action:'submit',...data})});
+  const result=await res.json();
+  if(result.ok){form.reset();say('상담 신청이 접수되었습니다. 영업시간 안에 전화드릴게요.')}
+  else say(result.error,true);
+ }catch{say('접수 확인에 실패했습니다. 051-743-3544로 전화해 주세요.',true)}
+ btn.disabled=false;
+});
+
+let installEvent;const install=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;install.hidden=false});
+install.addEventListener('click',()=>{installEvent.prompt();install.hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 }
 </script>
 </body>

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "e드림iT컴퓨터교육",
+  "short_name": "e드림컴퓨터",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#004ea2",
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [{ "name": "상담 신청", "url": "./#consult" }]
+}
